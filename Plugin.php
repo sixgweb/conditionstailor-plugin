@@ -5,8 +5,9 @@ namespace Sixgweb\ConditionsTailor;
 use App;
 use Event;
 use System\Classes\PluginBase;
-use Sixgweb\ConditionsTailor\Classes\ConditionableEventHandler;
 use Tailor\Models\EntryRecord;
+use Sixgweb\ConditionsTailor\Classes\ConditionableEventHandler;
+use Sixgweb\ConditionsTailor\Classes\NestedFormElementConditionableEventHandler;
 
 /**
  * Plugin Information File
@@ -40,6 +41,7 @@ class Plugin extends PluginBase
     public function boot()
     {
         Event::subscribe(ConditionableEventHandler::class);
+        Event::subscribe(NestedFormElementConditionableEventHandler::class);
 
         //Only run in backend, even though events typically are.
         if (App::runningInBackend()) {
